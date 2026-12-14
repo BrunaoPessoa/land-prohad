@@ -23,9 +23,12 @@ window.PROHAD_LOTES = [
   // Promoção do 1º lote (decidido em 23/11/2026): R$ 300 por inscrição, qualquer quantidade.
   // Ia até 12/12; o Adonis prorrogou até 14/12 às 23h59 (Brasília), decidido em 14/12/2026.
   { nome: 'Promoção 1º lote', ate: '2026-12-14', um: 300, dois: 600, cadaAteSeis: 300, cadaDaSetima: 300 },
-  // 2º lote (decidido em 26/11/2026): regra da Etapa I, mas a partir da 7ª todas saem por R$ 300.
-  // 1 = 400 · 2 = 750 · 3 = 999 · 4 = 1.332 · 5 = 1.665 · 6 = 1.998 · 7 = 2.100 · 8 = 2.400 · 9 = 2.700 …
-  { nome: '2º lote', ate: null, um: 400, dois: 750, cadaAteSeis: 333, cadaDaSetima: 300 },
+  // 2º lote (decidido em 14/12/2026): R$ 333 por inscrição, qualquer quantidade, de 15/12 a 10/01.
+  { nome: '2º lote', ate: '2027-01-10', um: 333, dois: 666, cadaAteSeis: 333, cadaDaSetima: 333 },
+  // Depois de 10/01: estratégia ainda em aberto (Bruno, 14/12/2026). Até decidirem, continua R$ 333,
+  // só sem mostrar data final. Quando decidirem, troque este lote.
+  // (Tabela antiga de 26/11, se voltar: um 400, dois 750, cadaAteSeis 333, cadaDaSetima 300.)
+  { nome: '2º lote', ate: null, um: 333, dois: 666, cadaAteSeis: 333, cadaDaSetima: 333 },
 ];
 
 window.PROHAD_PRECO = (function () {
