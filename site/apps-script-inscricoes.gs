@@ -33,6 +33,8 @@
 // Etapa II grava numa aba própria (a aba 'Inscrições' guarda a Etapa I).
 const ABA_INSCRICOES = 'Inscrições Etapa II';
 
+const FORMATO_REAIS = '_("R$"* #,##0.00_);_("R$"* (#,##0.00);_("R$"* "-"??_);_(@_)';
+
 const CAT_LABELS = {
   amadorFoot:  'AMADOR ONE FOOT',
   amadorHorse: 'AMADOR HORSEBACK',
@@ -102,7 +104,8 @@ function doPost(e) {
         Number(c.proFoot)       || 0,
         Number(c.proHorse)      || 0,
         Number(c.totalConjunto) || 0,
-        'R$ ' + Number(dados.valorTotal).toLocaleString('pt-BR'),
+        // O total é do pedido inteiro: vai só na 1ª linha, para não somar em dobro.
+        i === 0 ? (Number(dados.valorTotal) || 0) : '',
         dados.etapa || 'Etapa II',
         '',
         agora,
@@ -209,6 +212,9 @@ function obterOuCriarAba() {
     ];
     larguras.forEach(function(l, i) { aba.setColumnWidth(i + 1, l); });
   }
+
+  // VALOR_TOTAL é número em formato de reais, para a planilha conseguir somar.
+  aba.getRange('R2:R').setNumberFormat(FORMATO_REAIS);
 
   return aba;
 }
